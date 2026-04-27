@@ -12,7 +12,9 @@ The inference pipeline is optimized using **ONNX Runtime** and **DirectML**, ena
 
 ## 🛠️ Tech Stack
 **Frontend:**
-* HTML, CSS, JavaScript
+* **React** (Vite)
+* **Tailwind CSS**
+* **TypeScript** & **shadcn/ui**
 
 **Backend & AI Pipeline:**
 * **Python 3**
@@ -26,7 +28,8 @@ The inference pipeline is optimized using **ONNX Runtime** and **DirectML**, ena
 ## 🚀 Getting Started
 
 ### Prerequisites
-Make sure you have Python installed (preferably Python 3.8+).
+- Python 3.8+
+- Node.js & npm (for the frontend)
 
 ### Installation
 
@@ -51,7 +54,13 @@ Make sure you have Python installed (preferably Python 3.8+).
    pip install fastapi uvicorn onnxruntime onnxruntime-directml pillow numpy tensorflow
    ```
 
-4. **Model Files Note:**
+4. **Install Frontend Dependencies:**
+   ```bash
+   cd Frontend
+   npm install
+   ```
+
+5. **Model Files Note:**
    Due to GitHub's file size limits, the large pre-trained model files (`inception_model.onnx`, `caption_model.onnx`, `tokenizer.pkl`, etc.) are not included in this repository. You must place these files in the root directory for the application to function.
 
 ## 💻 Usage
@@ -60,16 +69,15 @@ Make sure you have Python installed (preferably Python 3.8+).
    ```bash
    uvicorn server:app --reload
    ```
-   The backend will start running at `http://localhost:8000`.
+   The backend will start running at `http://127.0.0.1:8000/`.
 
-2. **Open the Frontend:**
-   Simply open the `Frontend/index.html` file in your preferred web browser, or serve it using a simple HTTP server:
+2. **Start the React Frontend:**
+   Open a new terminal window, navigate to the frontend directory, and run:
    ```bash
-   # (Optional) Run from the Frontend directory
    cd Frontend
-   python -m http.server 3000
+   npm run dev
    ```
-   Navigate to `http://localhost:3000` to interact with the application.
+   The frontend will start running at `http://localhost:8080/`. Open this link in your browser to interact with the application.
 
 ## 📝 API Endpoints
 
